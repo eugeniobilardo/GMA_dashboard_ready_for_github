@@ -1,0 +1,52 @@
+Parametro_ordine,Parametro,Stato_ordine,Stato
+1,AI – Postura,1,Difensiva
+1,AI – Postura,2,Bilanciata
+1,AI – Postura,3,Offensiva
+2,AI – Moderazione contenuti,1,Manuale
+2,AI – Moderazione contenuti,2,Assistita
+2,AI – Moderazione contenuti,3,Automatica
+3,Deepfake detection,1,Bassa
+3,Deepfake detection,2,Media
+3,Deepfake detection,3,Alta
+4,Quantum/Post-Quantum,1,Minima
+4,Quantum/Post-Quantum,2,Transizione
+4,Quantum/Post-Quantum,3,Avanzata
+5,Blockchain/Web3,1,Assente
+5,Blockchain/Web3,2,Selettiva
+5,Blockchain/Web3,3,Pervasiva
+6,Neurotecnologie,1,Non applicata
+6,Neurotecnologie,2,Sperimentale
+6,Neurotecnologie,3,Operativa
+7,IoT cognitivo,1,Assente
+7,IoT cognitivo,2,Localizzata
+7,IoT cognitivo,3,Diffusa
+8,Attori avversari,1,Statali
+8,Attori avversari,2,Non-statali
+8,Attori avversari,3,Proxy digitali
+9,Corporate actors,1,Limitati
+9,Corporate actors,2,Moderati
+9,Corporate actors,3,Dominanti
+10,Quadro normativo nazionale,1,Rigoroso
+10,Quadro normativo nazionale,2,Flessibile
+10,Quadro normativo nazionale,3,Assente
+11,Regolamentazioni UE,1,Piene
+11,Regolamentazioni UE,2,Parziali
+11,Regolamentazioni UE,3,Ignorate
+12,Diritto internazionale,1,Applicato
+12,Diritto internazionale,2,Contestato
+12,Diritto internazionale,3,Violato
+13,Principi etici,1,Centrali
+13,Principi etici,2,Marginali
+13,Principi etici,3,Assenti
+14,Infosfera,1,Controllata
+14,Infosfera,2,Ibrida
+14,Infosfera,3,Caotica
+15,Cybersfera,1,Protetta
+15,Cybersfera,2,Intermedia
+15,Cybersfera,3,Compromessa
+16,Psicosfera,1,Resiliente
+16,Psicosfera,2,Vulnerabile
+16,Psicosfera,3,Manipolata
+17,Sociosfera,1,Coesa
+17,Sociosfera,2,Polarizzata
+17,Sociosfera,3,Frammentata

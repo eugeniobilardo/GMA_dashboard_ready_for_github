@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+# Caches
+node_modules/
+.cache/
+__pycache__/
+# Build/backup generici
+dist/
+build/
+*.bak
+*.tmp
+# Mac zips
+__MACOSX/

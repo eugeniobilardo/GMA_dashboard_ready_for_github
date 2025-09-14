@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+  \1
+<meta name="description" content="Dashboard GMA — analisi morfologica estesa, KPI e visualizzazioni interattive.">
+<meta property="og:title" content="GMA Dashboard">
+<meta property="og:description" content="Analisi morfologica, KPI e grafici interattivi.">
+<meta property="og:type" content="website">
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Guerra Cognitiva Italia 2030 – Dashboard Audit GMA (ottimizzata)</title>
+    <!-- Custom styles to improve layout and responsiveness -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <!-- DataTables base styles -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+    <!-- jQuery + DataTables + PapaParse + Plotly -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Guerra Cognitiva Italia 2030</h1>
+      <h2>Dashboard Audit – General Morphological Analysis (GMA)</h2>
+      <!-- The last update date will be filled by the data loader if needed -->
+      <p class="date">Ultimo aggiornamento: 2025-09-12</p>
+    </header>
+    <!-- Tab navigation -->
+    <nav class="tabs">
+      <button class="tablink active" data-tab="overview">Overview</button>
+      <button class="tablink" data-tab="matrice">Matrice</button>
+      <button class="tablink" data-tab="cca">CCA</button>
+      <button class="tablink" data-tab="kpi">KPI</button>
+      <button class="tablink" data-tab="robustezza">Robustezza</button>
+      <button class="tablink" data-tab="config">Configurazioni</button>
+    </nav>
+    <main>
+      <!-- Overview with high-level indicators and radar chart -->
+      <section id="overview" class="tabcontent active">
+        <div class="cards">
+          <div class="card"><h3>Parametri</h3><p id="count-params">—</p></div>
+          <div class="card"><h3>Stati/parametro</h3><p>3</p></div>
+          <div class="card"><h3>Spazio teorico</h3><p id="theoretical-count">—</p></div>
+          <div class="card"><h3>Configurazioni plausibili (campione)</h3><p id="count-sample">—</p></div>
+        </div>
+        <div id="radar" class="plot"></div>
+      </section>
+      <!-- Morphological matrix tab -->
+      <section id="matrice" class="tabcontent">
+        <h3>Matrice morfologica (wide)</h3>
+        <div id="tbl-wide"></div>
+        <h3>Parametri &amp; stati (long)</h3>
+        <div id="tbl-long"></div>
+      </section>
+      <!-- CCA rules -->
+      <section id="cca" class="tabcontent">
+        <h3>Regole CCA</h3>
+        <div id="tbl-cca"></div>
+      </section>
+      <!-- KPI table -->
+      <section id="kpi" class="tabcontent">
+        <h3>KPI</h3>
+        <div id="tbl-kpi"></div>
+      </section>
+      <!-- Robustness radar and risk table with scenario selector -->
+      <section id="robustezza" class="tabcontent">
+        <!-- Scenario navigator: allows users to focus on a single scenario or view all -->
+        <div class="scenario-nav">
+          <label for="scenario-select" class="scenario-label">Scenario:</label>
+          <select id="scenario-select">
+            <option value="All">Tutti gli scenari</option>
+          </select>
+        </div>
+        <div id="radar-rob" class="plot"></div>
+        <h3>Rischi</h3>
+        <div id="tbl-rischi"></div>
+      </section>
+      <!-- Plausible configurations with interactive filters -->
+      <section id="config" class="tabcontent">
+        <!-- Mostra il numero di configurazioni plausibili nel campione -->
+        <h3>Configurazioni plausibili (campione)</h3>
+        <!-- Filtering controls for selecting parameter and value -->
+        <div class="config-controls">
+          <label for="param-select">Filtro parametro:</label>
+          <select id="param-select">
+            <option value="">— Seleziona parametro —</option>
+          </select>
+          <label for="state-select">Valore:</label>
+          <select id="state-select" disabled>
+            <option value="">—</option>
+          </select>
+        </div>
+        <!-- Table container for configurations -->
+        <div id="tbl-config"></div>
+        <!-- Summary of visible configurations vs total -->
+        <div id="config-summary" class="config-summary">
+          <p>Configurazioni plausibili visibili: <span id="count-config-visible">0</span> su <span id="count-config-total">0</span> nel campione</p>
+          <p>Configurazioni eliminate rispetto allo spazio teorico: <span id="count-config-eliminated">0</span></p>
+        </div>
+        <!-- Placeholder for showing details of a selected configuration -->
+        <div id="config-details" class="config-details"></div>
+      </section>
+    </main>
+    <footer>
+      <p>CC BY 4.0 – Codice MIT • Repo: <span id="repo-link">https://github.com/eugeniobilardo/GMA-dashboard</span></p>
+    </footer>
+<!-- Standardized footer below -->
+<footer style="margin-top:2rem; padding:1rem 0; font-size:0.9rem; text-align:center; opacity:0.85;">
+  <p>Contenuti: CC BY 4.0 • Codice: MIT • Repo: 
+    <a href="https://github.com/your-username/your-repo" target="_blank" rel="noopener">github.com/your-username/your-repo</a>
+  </p>
+</footer>
+
+    <!-- Application logic -->
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
